@@ -35,7 +35,7 @@ $("roleRows").addEventListener("change",e=>{if(e.target.dataset.team!==undefined
 $("roleRows").addEventListener("click",e=>{if(e.target.dataset.remove!==undefined){roleRows.splice(Number(e.target.dataset.remove),1);renderRoles();}});
 function renderRoleTotalsOnly(){ $("roleTotal").textContent=roleRows.length; const count=Number($("playerCount").value); $("roleCheck").textContent=roleRows.length===count?"Jumlah role sudah sesuai.":`Butuh ${count} role unik.`; $("createGame").disabled=roleRows.length!==count||roleRows.some(r=>!r.name.trim())||new Set(roleRows.map(r=>r.name.trim().toLowerCase())).size!==roleRows.length; }
 $("playerCount").addEventListener("input",renderRoleTotalsOnly);
-$("showCreate").onclick=()=>{show("createView");if(!roleRows.length){addRole("Werewolf","evil","Pilih pemain yang menjadi Werewolf pada malam hari.");addRole("Alpha Wolf","evil","Varian Werewolf dengan kemampuan khusus yang ditentukan moderator.");addRole("Villager","good","Tidak memiliki kemampuan khusus. Gunakan diskusi dan voting untuk menemukan Evil.");addRole("Seer","good","Setiap malam, periksa identitas satu pemain.");addRole("Bodyguard","good","Lindungi satu pemain dari serangan malam.");addRole("Witch","good","Gunakan ramuan sesuai aturan yang ditetapkan moderator.");addRole("Hunter","good","Jika mati, dapat membawa satu pemain lain bersamanya.");addRole("Detective","good","Selidiki petunjuk tentang pemain lain.");}};
+$("showCreate").onclick=()=>{show("createView");if(!roleRows.length){addRole("");addRole("");addRole("");addRole("");addRole("");addRole("");addRole("");addRole("");}};
 $("showJoin").onclick=()=>show("joinView");
 document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>show("homeView"));
 $("addRole").onclick=()=>addRole();
